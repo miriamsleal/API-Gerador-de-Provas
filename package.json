@@ -5,14 +5,24 @@
   "main": "src/server.js",
   "type": "module",
   "scripts": {
+    "start": "node src/server.js",
     "dev": "nodemon --watch src --watch generated/prisma --ext js,ts,json --exec tsx src/server.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
+    "test:pratica": "vitest run --exclude tests/deploy.test.js && vitest run tests/deploy.test.js -t Prática",
+    "test:atividade": "vitest run tests/deploy.test.js -t Atividade",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "fixtures:upload": "node tests/fixtures/createUploadFixtures.js",
+    "serve:avaliacao": "tsx tests/serve-evaluation.js",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:studio": "prisma studio",
+    "vercel-build": "npm run db:generate && npm run db:migrate"
   },
   "keywords": [
     "api",
@@ -22,12 +32,24 @@
   ],
   "author": "Míriam Souza Leal",
   "license": "MIT",
+  "engines": {
+    "node": "26.x"
+  },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
+    "@uploadcare/upload-client": "^6.25.0",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
-    "pg": "^8.23.0"
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "pg": "^8.23.0",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^4.6.5"
   },
   "devDependencies": {
     "@eslint/css": "^1.4.0",
@@ -44,6 +66,13 @@
     "prisma": "^7.10.0",
     "supertest": "^7.2.2",
     "tsx": "^4.23.13",
-    "vitest": "^5.0.1"
+    "vitest": "^5.0.1",
+    "yaml": "2.9.1"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.0": true,
+    "prisma@7.10.0": true,
+    "bcrypt@6.0.0": true,
+    "esbuild@0.28.2": true
   }
 }

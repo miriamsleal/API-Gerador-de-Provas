@@ -78,6 +78,11 @@ export const UserScalarFieldEnum = {
   email: 'email',
   foto: 'foto',
   papel: 'papel',
+  senha: 'senha',
+  primeiroNome: 'primeiroNome',
+  sobrenome: 'sobrenome',
+  telefone: 'telefone',
+  tipoUsuario: 'tipoUsuario',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -102,8 +107,8 @@ export const QuestionScalarFieldEnum = {
   enunciado: 'enunciado',
   dificuldade: 'dificuldade',
   respostaCorreta: 'respostaCorreta',
-  disciplinaId: 'disciplinaId',
-  autorId: 'autorId',
+  subjectId: 'subjectId',
+  authorId: 'authorId',
   ativa: 'ativa',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

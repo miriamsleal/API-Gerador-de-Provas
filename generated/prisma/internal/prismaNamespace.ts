@@ -686,6 +686,11 @@ export const UserScalarFieldEnum = {
   email: 'email',
   foto: 'foto',
   papel: 'papel',
+  senha: 'senha',
+  primeiroNome: 'primeiroNome',
+  sobrenome: 'sobrenome',
+  telefone: 'telefone',
+  tipoUsuario: 'tipoUsuario',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -710,8 +715,8 @@ export const QuestionScalarFieldEnum = {
   enunciado: 'enunciado',
   dificuldade: 'dificuldade',
   respostaCorreta: 'respostaCorreta',
-  disciplinaId: 'disciplinaId',
-  autorId: 'autorId',
+  subjectId: 'subjectId',
+  authorId: 'authorId',
   ativa: 'ativa',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -789,6 +794,20 @@ export type EnumPapelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMode
  * Reference to a field of type 'Papel[]'
  */
 export type ListEnumPapelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Papel[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TipoUsuario'
+ */
+export type EnumTipoUsuarioFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoUsuario'>
+    
+
+
+/**
+ * Reference to a field of type 'TipoUsuario[]'
+ */
+export type ListEnumTipoUsuarioFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoUsuario[]'>
     
 
 
